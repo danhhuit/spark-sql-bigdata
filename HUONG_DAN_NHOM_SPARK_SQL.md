@@ -558,29 +558,34 @@ spark = (
 1. Thực hiện toàn bộ phần cài đặt tại Mục 5.
 2. Thực hiện toàn bộ phần danh tính tại Mục 6.1.
 3. Chạy các lệnh kiểm tra tại Mục 6.4.
-4. Tạo file `data/raw/orders.csv`.
-5. Tạo tối thiểu 100 dòng đơn hàng hợp lệ.
-6. Thêm tối thiểu 3 dòng bị trùng `order_id`.
-7. Thêm tối thiểu 2 dòng thiếu `order_date`.
-8. Thêm tối thiểu 2 dòng có `quantity` nhỏ hơn hoặc bằng 0.
-9. Thêm tối thiểu 2 dòng có `unit_price` âm.
-10. Thêm trạng thái đơn hàng viết hoa và viết thường không thống nhất.
-11. Tạo file `src/jobs/orders_thanh_danh.py`.
-12. Khởi tạo SparkSession với app name `SparkSQL-ETL-thanh_danh`.
-13. Khai báo schema tường minh cho dữ liệu đơn hàng.
-14. Đọc file CSV bằng schema đã khai báo.
-15. In schema dữ liệu đơn hàng.
-16. Hiển thị 20 dòng đầu tiên.
-17. Đếm tổng số dòng dữ liệu gốc.
-18. Đếm số `order_id` bị trùng.
-19. Đếm số dòng thiếu `order_date`.
-20. Đếm số dòng có `quantity` không hợp lệ.
-21. Đếm số dòng có `unit_price` không hợp lệ.
-22. Lưu bản dữ liệu gốc vào `output/bronze/orders`.
-23. Chụp hình schema dữ liệu gốc.
-24. Chụp hình số lượng lỗi dữ liệu gốc.
-25. Commit dữ liệu mẫu và phần nạp dữ liệu.
-26. Push nhánh `feature/thanh-danh-orders`.
+4. Đọc phương pháp tạo dữ liệu tại `data/README.md`.
+5. Chạy `python scripts/generate_sample_data.py`.
+6. Kiểm tra file `data/raw/orders.csv` đã được tạo.
+7. Kiểm tra file có đúng 10.000 dòng dữ liệu, không tính header.
+8. Kiểm tra bảng tham chiếu có đúng 100 sản phẩm từ `P001` đến `P100`.
+9. Kiểm tra đơn hàng sử dụng mã khách hàng từ `C00001` đến `C02000`.
+10. Xác nhận có đúng 25 dòng trùng `order_id`.
+11. Xác nhận có đúng 20 dòng thiếu `order_date`.
+12. Xác nhận có đúng 20 dòng có `quantity` nhỏ hơn hoặc bằng 0.
+13. Xác nhận có đúng 20 dòng có `unit_price` âm.
+14. Xác nhận có đúng 30 trạng thái sai kiểu chữ hoặc thừa khoảng trắng.
+15. Tạo file `src/jobs/orders_thanh_danh.py`.
+16. Khởi tạo SparkSession với app name `SparkSQL-ETL-thanh_danh`.
+17. Khai báo schema tường minh cho dữ liệu đơn hàng.
+18. Đọc file CSV bằng schema đã khai báo.
+19. In schema dữ liệu đơn hàng.
+20. Hiển thị 20 dòng đầu tiên.
+21. Đếm tổng số dòng dữ liệu gốc.
+22. Đếm số `order_id` bị trùng.
+23. Đếm số dòng thiếu `order_date`.
+24. Đếm số dòng có `quantity` không hợp lệ.
+25. Đếm số dòng có `unit_price` không hợp lệ.
+26. Đếm số trạng thái chưa chuẩn hóa.
+27. Lưu bản dữ liệu gốc vào `output/bronze/orders`.
+28. Chụp hình schema dữ liệu gốc.
+29. Chụp hình số lượng lỗi dữ liệu gốc.
+30. Commit dữ liệu mẫu và phần nạp dữ liệu.
+31. Push nhánh `feature/thanh-danh-orders`.
 
 ### 8.2. Ngày 2 – Làm sạch và biến đổi đơn hàng
 
@@ -664,7 +669,7 @@ spark = (
 2. Thực hiện toàn bộ phần danh tính tại Mục 6.2.
 3. Chạy các lệnh kiểm tra tại Mục 6.4.
 4. Tạo file `data/raw/customers.json`.
-5. Tạo tối thiểu 100 dòng khách hàng hợp lệ.
+5. Tạo đủ 2.000 khách hàng hợp lệ từ `C00001` đến `C02000`.
 6. Thêm tối thiểu 3 dòng bị trùng `customer_id`.
 7. Thêm tối thiểu 2 dòng thiếu `full_name`.
 8. Thêm tối thiểu 3 email sai định dạng.

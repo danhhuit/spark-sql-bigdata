@@ -9,6 +9,27 @@ from pathlib import Path
 from pyspark.sql import SparkSession
 
 
+def _configure_windows_hadoop(project_root: Path) -> None:
+    """Expose the project-local Hadoop native tools to the Spark JVM."""
+    if os.name != "nt":
+        return
+
+    hadoop_home = project_root / "tools" / "hadoop-3.5.0"
+    hadoop_bin = hadoop_home / "bin"
+    winutils_path = hadoop_bin / "winutils.exe"
+    hadoop_dll_path = hadoop_bin / "hadoop.dll"
+    if not winutils_path.is_file() or not hadoop_dll_path.is_file():
+        raise RuntimeError(
+            "Hadoop 3.5.0 Windows native tools are missing. "
+            "Run .\\scripts\\setup_hadoop_windows.ps1 first."
+        )
+
+    os.environ["HADOOP_HOME"] = str(hadoop_home)
+    path_parts = os.environ.get("PATH", "").split(os.pathsep)
+    if str(hadoop_bin).casefold() not in {part.casefold() for part in path_parts}:
+        os.environ["PATH"] = os.pathsep.join([str(hadoop_bin), *path_parts])
+
+
 def create_spark_session() -> SparkSession:
     """Return a local SparkSession tagged with the current member id."""
     member_id = os.getenv("MEMBER_ID", "setup_check")
@@ -17,6 +38,7 @@ def create_spark_session() -> SparkSession:
     # breaks Java NIO's internal AF_UNIX selector pipe. A project-local,
     # space-free directory keeps Spark/Netty startup deterministic.
     project_root = Path(__file__).resolve().parents[2]
+    _configure_windows_hadoop(project_root)
     java_temp = project_root / ".java-tmp"
     java_temp.mkdir(exist_ok=True)
     java_temp_value = str(java_temp)

@@ -1,0 +1,40 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration
+.env
+
+# Spark runtime
+metastore_db/
+derby.log
+spark-warehouse/
+.java-tmp/
+
+# Generated data
+output/bronze/*
+output/silver/*
+output/gold/*
+output/by_member/*
+!output/bronze/.gitkeep
+!output/silver/.gitkeep
+!output/gold/.gitkeep
+!output/by_member/.gitkeep
+
+# Downloaded Windows Hadoop native binaries
+tools/hadoop-3.5.0/
+tools/hadoop-3.5.0.zip
+
+# Reports and screenshots generated locally
+report/images/**/*.png
+report/images/**/*.jpg
+report/images/**/*.jpeg
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

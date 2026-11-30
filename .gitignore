@@ -33,6 +33,7 @@ tools/hadoop-3.5.0.zip
 report/images/**/*.png
 report/images/**/*.jpg
 report/images/**/*.jpeg
+report/.docx_qa*/
 
 # Editors and OS
 .vscode/

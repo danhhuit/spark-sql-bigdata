@@ -45,3 +45,13 @@ Các script đặt thư mục tạm Java tại `.java-tmp` để tránh lỗi Ja
 
 Hướng dẫn đầy đủ nằm trong `HUONG_DAN_NHOM_SPARK_SQL.md`.
 
+## Chạy pipeline đơn hàng của Thành Danh
+
+```powershell
+python -m src.jobs.orders_thanh_danh
+python scripts/create_orders_charts.py
+python -m pytest tests/test_orders.py -v --cov=src.jobs.orders_thanh_danh --cov-report=term
+```
+
+Pipeline ghi dữ liệu đơn hàng lần lượt vào `output/bronze/orders`, `output/silver/orders` và bốn thư mục phân tích trong `output/gold`.
+

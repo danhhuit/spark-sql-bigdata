@@ -55,3 +55,15 @@ python -m pytest tests/test_orders.py -v --cov=src.jobs.orders_thanh_danh --cov-
 
 Pipeline ghi dữ liệu đơn hàng lần lượt vào `output/bronze/orders`, `output/silver/orders` và bốn thư mục phân tích trong `output/gold`.
 
+## Chạy tích hợp JOIN ba nguồn
+
+Chỉ chạy sau khi đã tạo đủ Silver đơn hàng, khách hàng và sản phẩm:
+
+```powershell
+python -m src.jobs.integrated_analysis
+python scripts/create_integration_charts.py
+python -m pytest tests/test_integration.py -v --cov=src.jobs.integrated_analysis --cov-report=term
+```
+
+Pipeline giữ nguyên 9.915 đơn hàng qua hai phép `LEFT JOIN`, kiểm tra toàn bộ khóa khách hàng/sản phẩm, lưu Silver tích hợp theo `year_month`, sau đó lưu Gold doanh thu theo vùng và doanh thu/lợi nhuận theo danh mục.
+
